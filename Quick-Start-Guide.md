@@ -16,3 +16,9 @@ If you are starting a new project, go to `File > New > New Project...` in Androi
 ### Adding to Existing Project ###
 If you are going to use the GAR Library in an existing project, make sure that the minimum SDK in your app's build.gradle is at least 21, and that the compiled and target SDK is at least 23. 
 
+## Getting the Repository ##
+Clone the GAR Library repository to a directory of your choice using `git clone https://github.com/davrempe/cardboardAR-lib.git`. It does not matter where you put it, because we will be importing it directly into Android Studio for use.
+
+## Importing the GAR Library ##
+The GAR Library uses multiple other libraries for various functionality that must be imported alongside it. All these libraries are included as modules in this repository, so it is not necessary to download them separately. Make sure to import the libraries in the following order to work properly.
+1. We will first import [OpenCV 2.4.11 for Android]. This is an open source computer vision library that is used by the later introduced Aruco library for marker tracking. If you are building an augmented reality application, you will most likely need to use this library as well at some point, so even though it's a little heavy it's good to import. If you already have a different version of OpenCV, ***you still need 2.4.11*** as Aruco relies specifically on this version. 
