@@ -71,4 +71,7 @@ We also want to change a few things inside the <application> tag, to make sure t
 ```
 The "android:name" field should be the name of your application's main activity for the augmented reality application (whatever activity extends GarActivity).
 
-## 
+## Now What? ##
+Your project should now be completely set up to create an augmented reality application for the Google Cardboard using the GAR Library.
+
+From here you can get started coding! Check out the following tutorials for some help:
