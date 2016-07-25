@@ -25,7 +25,7 @@ The GAR Library uses multiple other libraries for various functionality that mus
 1. The Google VR SDK (GVR), which GAR relies heavily on. We only use the "base" and "common" parts of the SDK, currently. 
 2. [OpenCV 2.4.11 for Android](https://sourceforge.net/projects/opencvlibrary/files/opencv-android/2.4.11/). This is an open source computer vision library that is used by the later-introduced Aruco library for marker tracking. If you are building an augmented reality application, you will most likely need to use this library as well at some point, so even though it's a little heavy it's good to import. If you already have a different version of OpenCV, **you still need 2.4.11** as Aruco relies specifically on this version. 
 3. The "min3drotation" module. This is part of the Aruco library.
-4. [Aruco Library](http://www.uco.es/investiga/grupos/ava/node/26). The library is an [Android port](https://github.com/sidberg/aruco-android) of the original C++ version. It has been modified for extended functionality from the original Android port at the previous GitHub link, so it's necessary to use the version provided in this repository.  
+4. [Aruco Library](http://www.uco.es/investiga/grupos/ava/node/26). This is used for marker tracking and creation. The library is an [Android port](https://github.com/sidberg/aruco-android) of the original C++ version. It has been modified for extended functionality from the original Android port at the previous GitHub link, so it's necessary to use the version provided in this repository.  
 5. GAR Library. This is the actual augmented reality library that you, will be interfacing with most.
 
 To import all these libraries into your project, you need to add the following code to the app's settings.gradle file:
