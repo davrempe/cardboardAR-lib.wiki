@@ -17,19 +17,38 @@ If you are starting a new project, go to `File > New > New Project...` in Androi
 If you are going to use the GAR Library in an existing project, make sure that the minimum SDK in your app's build.gradle is at least 21, and that the compiled and target SDK is at least 23. 
 
 ## Getting the Repository ##
-Clone the GAR Library repository to a directory of your choice using `git clone https://github.com/davrempe/cardboardAR-lib.git`. It does not matter where you put it, because we will be importing it directly into Android Studio for use.
+Clone the GAR Library repository to a directory of your choice using `git clone https://github.com/davrempe/cardboardAR-lib.git`. Keep track of what this repository is because we will need to link to this path when importing the library to your project.
 
 ## Importing the GAR Library ##
-The GAR Library uses multiple other libraries for various functionality that must be imported alongside it. All these libraries are included as modules in this repository, so it is not necessary to download them separately. Make sure to import the libraries in the following order to work properly.
+The GAR Library uses multiple other libraries for various functionality that must be imported alongside it. All these libraries are included as modules in this repository, so it is not necessary to download them separately. The libraries included with a short description are as follows:
 
-1. First we will import parts of the Google VR SDK (GVR), which GAR relies heavily on. In Android Studio, go to `File > New > New Module...`. Choose "Import .JAR/.AAR Package" and "Next". Under "File Name", find "gvr-base/base.aar" where you cloned the repo. For "Subproject Name" use "gvr-base". **It's very important you name it exactly that to avoid dependency issues.** Hit "Finish" and let Gradle rebuild. Follow the exact same steps for "gvr-common/common.aar", but **name it "gvr-common".** 
-2. Next, we will import [OpenCV 2.4.11 for Android](https://sourceforge.net/projects/opencvlibrary/files/opencv-android/2.4.11/). This is an open source computer vision library that is used by the later-introduced Aruco library for marker tracking. If you are building an augmented reality application, you will most likely need to use this library as well at some point, so even though it's a little heavy it's good to import. If you already have a different version of OpenCV, **you still need 2.4.11** as Aruco relies specifically on this version. This and the remaining imports are slightly different than the GVR imports. Go to `File > New > Import Module...`. For "source directory" choose "openCVLibrary2411" from the repo. Don't change the module name and hit "Finish".
-3. After Gradle finishes rebuilding, follow step 2 again for the "min3drotation" module. This is part of the Aruco library"
-4. Next, again follow step 2 for the "aruco" module. This is the remainder of the [Aruco Library](http://www.uco.es/investiga/grupos/ava/node/26). The library is an [Android port](https://github.com/sidberg/aruco-android) of the original C++ version. It has been modified for extended functionality from the original Android port at the previous GitHub link, so it's necessary to use the version provided in this repository.  
-5. Finally we will import the actual GAR Library now that all the dependencies are in place. Follow step 2 for the "cardboardarlibrary" module and let Gradle sync.
+1. The Google VR SDK (GVR), which GAR relies heavily on. We only use the "base" and "common" parts of the SDK, currently. 
+2. [OpenCV 2.4.11 for Android](https://sourceforge.net/projects/opencvlibrary/files/opencv-android/2.4.11/). This is an open source computer vision library that is used by the later-introduced Aruco library for marker tracking. If you are building an augmented reality application, you will most likely need to use this library as well at some point, so even though it's a little heavy it's good to import. If you already have a different version of OpenCV, **you still need 2.4.11** as Aruco relies specifically on this version. 
+3. The "min3drotation" module. This is part of the Aruco library.
+4. [Aruco Library](http://www.uco.es/investiga/grupos/ava/node/26). The library is an [Android port](https://github.com/sidberg/aruco-android) of the original C++ version. It has been modified for extended functionality from the original Android port at the previous GitHub link, so it's necessary to use the version provided in this repository.  
+5. GAR Library. This is the actual augmented reality library that you, will be interfacing with most.
+
+To import all these libraries into your project, you need to add the following code to the app's settings.gradle file:
+```
+include ':gvr-base'
+project (":gvr-base").projectDir = new File("../../gvr-base")
+include ':gvr-common'
+project (":gvr-common").projectDir = new File("../../gvr-common")
+include ':openCVLibrary2411'
+project (":openCVLibrary2411").projectDir = new File("../../openCVLibrary2411")
+include ':min3drotation'
+project (":min3drotation").projectDir = new File("../../min3drotation")
+include ':aruco'
+project (":aruco").projectDir = new File("../../aruco")
+include ':cardboardarlibrary'
+project (":cardboardarlibrary").projectDir = new File("../../cardboardarlibrary")
+```
+**Note that the paths to the library directories will need to be changed.** They should point to the root directory of each module in this repository. That way you can pull down any new changes to the library and immediately have them in your project. The paths in the code above will work for a project in the "samples" directory of this repository.
 
 ## Resolve Dependencies ##
 To use GAR in your app, you must add it as a dependency. Within Android Studio in the Android Project explorer on the left-hand side, on your app module `Right-Click > Open Module Settings`. Under the "Dependencies" tab, click the green plus sign on the right side, and choose "Module dependency". Choose "cardboardarlibrary" and hit "OK". Hit "OK" again and all your dependencies should now be properly set up. At this point you can use any GAR functionality, as well as that of Aruco, and OpenCV.
+
+Alternatively, you can just add the line `compile project(':cardboardarlibrary')` in your app's build.gradle file in the "dependencies" section.
 
 ## Android Manifest Setup ##
 To use all the functionality provided by the GAR Library, you must explicitly define the necessary permission for you application. We do this inside your app's "AndroidManifest.xml" file. After the package initialization, but before the <application> tag, we want to insert the following:
