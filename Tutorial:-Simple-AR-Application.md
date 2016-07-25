@@ -19,3 +19,44 @@ protected void drawObjects(float[] view, float[] perspective) {
     return;
 }
 ```
+
+Now let's try running the application. You should see that it builds and launches just fine, but only the first frame seen when the application launched is shown to the user! This is due to the extra surface that the camera image is drawing to for image processing. It is expecting you to take the image from this surface, process it, and close it, before it can capture another frame from the back camera. But since we aren't doing any processing, the image is never getting closed, and thus no new images come in to show the user.
+
+This can be fixed very easily by overriding a very useful method from GarActivity called setupCaptureSurfaces. This method is called to create all the surfaces that the back-facing camera feed should be drawn to. This way you can easily provide one or many surfaces that you need for image processing or other purposes. By default, GarActivity will create one surface that can be accessed by calling getProcessingSurface. For our purposes, we just want to display the camera feed rather than do any processing, so we can override the setupCaptureSurfaces method to return an empty list of surfaces:
+```
+@Override
+protected List<Surface> setupCaptureSurfaces() {
+    return new ArrayList<>();
+}
+```
+
+Now run the app again. This time you should see the back-facing camera feed displayed in stereo view and being updated in real time. That's it for this simple application. In case you got lost, your class should now look like this:
+```
+public class MainActivity extends GarActivity {
+
+    @Override
+    protected List<Surface> setupCaptureSurfaces() {
+        return new ArrayList<>();
+    }
+
+
+    /**
+     * Draws the 3D scene to be laid over the current back-facing camera view.
+     * These are the augmented portions of the application. This will be called
+     * twice per frame, one for the left eye, and again for the right. Anything
+     * drawn with an alpha value of 0.0 will be treated as background and filtered
+     * from the final render to show the camera view in the background.
+     *
+     * @param view        The view matrix to use for eye being drawn.
+     * @param perspective The perspective matrix to use for the eye being drawn.
+     */
+    @Override
+    protected void drawObjects(float[] view, float[] perspective) {
+        return;
+    }
+}
+```
+Again, there is a project provided in the samples directory of this repo that you can just open and take a look at if you're confused.
+
+## More Control ##
+GAR offers much more control over the processing and rendering pipeline than just the drawObjects and setupCaptureSurfaces methods. Check out the docs included in the repo for more info on the GarActivity class and customization. 
