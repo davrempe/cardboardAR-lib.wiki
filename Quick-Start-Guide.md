@@ -7,4 +7,5 @@ GAR is built using the [Google VR SDK](https://developers.google.com/vr/android/
 * Version 23 of Android SDK.
 * Gradle 23.0.1 or higher.
 * A physical Android device running Android 4.4 (KitKat) or higher (all development was done on a Galaxy S6 running 6.0).
-Performing these updates can be done through Android Studio's SDK Manager.
+
+These updates can be done through Android Studio's SDK Manager. Since GAR also uses OpenCV for 
