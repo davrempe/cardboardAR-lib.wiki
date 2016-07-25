@@ -8,11 +8,11 @@ After you have a running empty activity, continue below.
 
 The best way to create a simple AR app using GAR, is to extend the [_GarActivity_](https://github.com/davrempe/cardboardAR-lib/blob/master/cardboardarlibrary/src/main/java/com/informatics/lehigh/cardboardarlibrary/GarActivity.java) class. Every application using GAR will contain at least one activity where this is the case. This activity takes care of many things every AR app will need and allows easy modification by implementing required methods and overriding others. 
 
-Under the hood, _GarActivity_ will connect to the device's back facing camera, send this camera feed to the device display to be rendered in stereo, send the camera feed to one other surface that is easily accessible for image processing purposes (like marker tracking), as well as render any augmented 3D objects by calling its drawObjects method (which should be overridden by any subclasses).
+Under the hood, _GarActivity_ will connect to the device's back facing camera, send this camera feed to the device display to be rendered in stereo, send the camera feed to one other surface that is easily accessible for image processing purposes (like marker tracking), as well as render any augmented 3D objects by calling its _drawObjects_ method (which should be overridden by any subclasses).
 
 So let's see how to properly derive from _GarActivity_. I will assume for this tutorial that the empty activity in your project is called "MainActivity" although this may not be the case. You can get rid of any methods that are in the empty activity, we truly want an ***empty*** activity. 
 
-First, we must extend GarActivity, so our class declaration should look like `public class MainActivity extends GarActivity`. This will cause some squiggly red lines to show up, because we need to implement abstract methods from the superclass. In this case there is only one method that is absolutely required to override, which is the previously mentioned drawObjects method. Since for this very simple application we don't actually want to draw any objects, we'll will just override the method with a return statement:
+First, we must extend _GarActivity_, so our class declaration should look like `public class MainActivity extends GarActivity`. This will cause some squiggly red lines to show up, because we need to implement abstract methods from the superclass. In this case there is only one method that is absolutely required to override, which is the previously mentioned _drawObjects_ method. Since for this very simple application we don't actually want to draw any objects, we'll will just override the method with a return statement:
 ```
 @Override
 protected void drawObjects(float[] view, float[] perspective) {
@@ -22,7 +22,7 @@ protected void drawObjects(float[] view, float[] perspective) {
 
 Now let's try running the application. You should see that it builds and launches just fine, but only the first frame seen when the application launched is shown to the user! This is due to the extra surface that the camera image is drawing to for image processing. It is expecting you to take the image from this surface, process it, and close it, before it can capture another frame from the back camera. But since we aren't doing any processing, the image is never getting closed, and thus no new images come in to show the user.
 
-This can be fixed very easily by overriding a very useful method from GarActivity called setupCaptureSurfaces. This method is called to create all the surfaces that the back-facing camera feed should be drawn to. This way you can easily provide one or many surfaces that you need for image processing or other purposes. By default, GarActivity will create one surface that can be accessed by calling getProcessingSurface. For our purposes, we just want to display the camera feed rather than do any processing, so we can override the setupCaptureSurfaces method to return an empty list of surfaces:
+This can be fixed very easily by overriding a very useful method from _GarActivity_ called _setupCaptureSurfaces_. This method is called to create all the surfaces that the back-facing camera feed should be drawn to. This way you can easily provide one or many surfaces that you need for image processing or other purposes. By default, _GarActivity_ will create one surface that can be accessed by calling _getProcessingSurface_. For our purposes, we just want to display the camera feed rather than do any processing, so we can override the _setupCaptureSurfaces_ method to return an empty list of surfaces:
 ```
 @Override
 protected List<Surface> setupCaptureSurfaces() {
@@ -59,4 +59,4 @@ public class MainActivity extends GarActivity {
 Again, there is a project provided in the samples directory of this repo that you can just open and take a look at if you're confused.
 
 ## More Control ##
-GAR offers much more control over the processing and rendering pipeline than just the drawObjects and setupCaptureSurfaces methods. Check out the docs included in the repo for more info on the GarActivity class and customization. 
+GAR offers much more control over the processing and rendering pipeline than just the _drawObjects_ and _setupCaptureSurfaces_ methods. Check out the docs included in the repo for more info on the _GarActivity_ class and customization. 
