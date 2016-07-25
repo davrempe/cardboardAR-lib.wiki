@@ -49,7 +49,14 @@ To use all the functionality provided by the GAR Library, you must explicitly de
 <uses-feature android:name="android.hardware.camera" android:required="true"/>
 <uses-feature android:glEsVersion="0x00020000" android:required="true" />
 ```
-This allows our application to use the device camera, as well as read and write from external memory. We also want to change a few things inside the <application> tag, to make sure the application appears correctly as a Google Cardboard application. In the <application> tag, we want our <activity> tag for the activity using GAR to look as follows:
+This allows our application to tell the device that we need the camera, as well as the ability to read and write from external memory. 
+
+> Note: By default the device will not automatically enable these permissions, which may cause your application to crash
+> if the user has not gone into the device settings and manually granted your application permissions. You can
+> prompt the user to enable these permissions through a pop-up dialogue in your applications, though. Have a look
+> at this [StackOverflow](http://stackoverflow.com/a/36766601) question for more details.
+
+We also want to change a few things inside the <application> tag, to make sure the application appears correctly as a Google Cardboard application. In the <application> tag, we want our <activity> tag for the activity using GAR to look as follows:
 ```
    <activity 
         android:name=".MainActivity"
@@ -62,4 +69,6 @@ This allows our application to use the device camera, as well as read and write 
         </intent-filter>
     </activity>
 ```
-The "android:name" field should be the name of your applications main activity for the augmented reality application (whatever activity extends GarActivity).
+The "android:name" field should be the name of your application's main activity for the augmented reality application (whatever activity extends GarActivity).
+
+## 
