@@ -75,3 +75,4 @@ The "android:name" field should be the name of your application's main activity 
 Your project should now be completely set up to create an augmented reality application for the Google Cardboard using the GAR Library.
 
 From here you can get started coding! Check out the following tutorials for some help:
+* [Simple AR App](https://github.com/davrempe/cardboardAR-lib/wiki/Tutorial:-Simple-AR-Application)
