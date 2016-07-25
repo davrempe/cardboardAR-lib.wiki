@@ -17,7 +17,7 @@ If you are starting a new project, go to `File > New > New Project...` in Androi
 If you are going to use the GAR Library in an existing project, make sure that the minimum SDK in your app's build.gradle is at least 21, and that the compiled and target SDK is at least 23. 
 
 ## Getting the Repository ##
-Clone the GAR Library repository to a directory of your choice using `git clone https://github.com/davrempe/cardboardAR-lib.git`. Keep track of what this repository is because we will need to link to this path when importing the library to your project.
+Clone the GAR Library repository to a directory of your choice using `git clone https://github.com/davrempe/cardboardAR-lib.git`. Keep track of what this directory is because we will need to link to this path when importing the library to your project.
 
 ## Importing the GAR Library ##
 The GAR Library uses multiple other libraries for various functionality that must be imported alongside it. All these libraries are included as modules in this repository, so it is not necessary to download them separately. The libraries included with a short description are as follows:
