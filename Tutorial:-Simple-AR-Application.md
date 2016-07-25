@@ -30,7 +30,7 @@ protected List<Surface> setupCaptureSurfaces() {
 }
 ```
 
-Now run the app again. This time you should see the back-facing camera feed displayed in stereo view and being updated in real time. That's it for this simple application. In case you got lost, your class should now look like this:
+Now run the app again. This time you should see the back-facing camera feed displayed in stereo view and being updated in real time. That's it for this simple application. You've got a working application in only ~20 lines of code. In case you got lost, your class should now look like this:
 ```
 public class MainActivity extends GarActivity {
 
