@@ -31,3 +31,22 @@ The GAR Library uses multiple other libraries for various functionality that mus
 ## Resolve Dependencies ##
 To use GAR in your app, you must add it as a dependency. Within Android Studio in the Android Project explorer on the left-hand side, on your app module `Right-Click > Open Module Settings`. Under the "Dependencies" tab, click the green plus sign on the right side, and choose "Module dependency". Choose "cardboardarlibrary" and hit "OK". Hit "OK" again and all your dependencies should now be properly set up. At this point you can use any GAR functionality, as well as that of Aruco, and OpenCV.
 
+## Permissions ##
+To use all the functionality provided by the GAR Library, you must explicitly define the necessary permission for you application. We do this inside your app's "AndroidManifest.xml" file. After the package initialization, but before the <application> tag, we want to insert the following:
+```
+<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- Make accelerometer and gyroscope hard requirements for good head tracking. -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true"/>
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="true"/>
+
+    <uses-feature android:name="android.hardware.camera" android:required="true"/>
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+```
+This allows our application to use the device camera, as well as read and write from external memory. 
