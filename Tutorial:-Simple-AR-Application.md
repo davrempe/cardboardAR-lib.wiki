@@ -6,11 +6,11 @@ After you have a running empty activity, continue below.
 
 ## A Simple Augmented Reality App ##
 
-The best way to create a simple AR app using GAR, is to extend the [GarActivity](https://github.com/davrempe/cardboardAR-lib/blob/master/cardboardarlibrary/src/main/java/com/informatics/lehigh/cardboardarlibrary/GarActivity.java) class. Every application using GAR will contain at least one activity where this is the case. This activity takes care of many things every AR app will need and allows easy modification by implementing required methods and overriding others. 
+The best way to create a simple AR app using GAR, is to extend the [_GarActivity_](https://github.com/davrempe/cardboardAR-lib/blob/master/cardboardarlibrary/src/main/java/com/informatics/lehigh/cardboardarlibrary/GarActivity.java) class. Every application using GAR will contain at least one activity where this is the case. This activity takes care of many things every AR app will need and allows easy modification by implementing required methods and overriding others. 
 
-Under the hood, GarActivity will connect to the device's back facing camera, send this camera feed to the device display to be rendered in stereo, send the camera feed to one other surface that is easily accessible for image processing purposes (like marker tracking), as well as render any augmented 3D objects by calling its drawObjects method (which should be overridden by any subclasses).
+Under the hood, _GarActivity_ will connect to the device's back facing camera, send this camera feed to the device display to be rendered in stereo, send the camera feed to one other surface that is easily accessible for image processing purposes (like marker tracking), as well as render any augmented 3D objects by calling its drawObjects method (which should be overridden by any subclasses).
 
-So let's see how to properly derive from GarActivity. I will assume for this tutorial that the empty activity in your project is called "MainActivity" although this may not be the case. You can get rid of any methods that are in the empty activity, we truly want an ***empty*** activity. 
+So let's see how to properly derive from _GarActivity_. I will assume for this tutorial that the empty activity in your project is called "MainActivity" although this may not be the case. You can get rid of any methods that are in the empty activity, we truly want an ***empty*** activity. 
 
 First, we must extend GarActivity, so our class declaration should look like `public class MainActivity extends GarActivity`. This will cause some squiggly red lines to show up, because we need to implement abstract methods from the superclass. In this case there is only one method that is absolutely required to override, which is the previously mentioned drawObjects method. Since for this very simple application we don't actually want to draw any objects, we'll will just override the method with a return statement:
 ```
