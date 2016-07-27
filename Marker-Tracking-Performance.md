@@ -19,7 +19,7 @@ The higher resolution images tracked the marker only a few centimeters further t
 ## Tracking Stability ##
 This test was designed to determine whether the low resolution processing surface would cause more unstable tracking. In other words, would the tracked location of the marker be jittery due to the lower resolution? To test this, a marker cube was placed in a fixed orientation about 10 cm in front of the fixed Galaxy S6 device, and this orientation did not change across all resolutions. The tvec and rvec from 100 frames where the marker was detected were collected, and then their component-wise standard deviations were found. If a certain resolution was more jittery in its detection. then its standard deviation should be higher. 
 
-> Note: the tvec and rvec are the return values of any marker detector. The tvec indicates the translation of the marker detected, and the rvec is the angle-axis representation of the rotation of the detected marker.
+> Note: the tvec and rvec are the return values of any marker detector. The tvec indicates the translation of the marker detected, and the rvec is the angle-axis representation of the rotation of the detected marker. For this test the rvec was converted to quaternion form.
 
 The results of the test are as follows:
 
