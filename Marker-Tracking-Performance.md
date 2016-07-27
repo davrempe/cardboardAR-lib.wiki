@@ -19,7 +19,7 @@ The higher resolution images tracked the marker only a few centimeters further t
 ## Tracking Stability ##
 This test was designed to determine whether the low resolution processing surface would cause more unstable tracking. In other words, would the tracked location of the marker be jittery due to the lower resolution? To test this, a marker cube was placed in a fixed orientation about 10 cm in front of the fixed Galaxy S6 device, and this orientation did not change across all resolutions. The tvec and rvec from 100 frames where the marker was detected were collected, and then their component-wise standard deviations were found. If a certain resolution was more jittery in its detection. then its standard deviation should be higher. The results are as follows:
 
-https://github.com/davrempe/cardboardAR-lib/blob/master/samples/images/tvec_res.png
+![](https://github.com/davrempe/cardboardAR-lib/blob/master/samples/images/tvec_res.png)
 
 ![](https://github.com/davrempe/cardboardAR-lib/blob/master/samples/images/rvec_res.png)
 
